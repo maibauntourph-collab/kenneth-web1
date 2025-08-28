@@ -1,0 +1,75 @@
+You are an expert full-stack engineer and product designer. Create a complete starter project for a personal brand: "박광섭 (Park Kwangseop) — MyBAUN CEO". Output should be a ready-to-run Replit workspace containing:
+
+1) Tech stack & structure
+ - Web: React (Vite) + Tailwind CSS + TypeScript + React Router
+ - Mobile: Expo (React Native) + TypeScript, sharing some UI design tokens
+ - Backend: Node.js (Express) + TypeScript (simple REST API)
+ - Database: SQLite (for Replit demo) with Prisma ORM
+ - Auth: JWT-based simple email login (no 3rd-party required for MVP)
+ - Build: scripts for dev and production; Dockerfile optional
+
+2) Project layout (create these files & folders)
+ - /web/        -> Vite React app (TypeScript)
+   - src/main.tsx, App.tsx, pages/Home.tsx, pages/About.tsx, pages/Contact.tsx, pages/Portfolio.tsx, components/Header.tsx, Footer.tsx, Hero.tsx, CTA.tsx
+   - src/styles/tokens.ts (spacing/colors/fonts), tailwind.config.js, index.css
+   - public/manifest.json, favicon
+ - /mobile/     -> Expo app (TypeScript)
+   - App.tsx, screens/HomeScreen.tsx, ProfileScreen.tsx, ContactScreen.tsx, components/Header.tsx
+   - app.json, assets/
+ - /api/        -> Express TypeScript server
+   - src/index.ts, src/routes/auth.ts, src/routes/profile.ts, src/routes/portfolio.ts
+   - prisma/schema.prisma, prisma/seed.ts
+   - .env.example (JWT secret, DATABASE_URL)
+ - /infra/      -> deployment helpers
+   - Dockerfile, docker-compose.yml, replit.nix or .replit config
+ - README.md at root with install/run instructions and deployment steps
+
+3) Features to implement (MVP)
+ - Web: Landing with hero, 대표 이력 요약, 서비스/사업영역, 연락처(폼) 및 PDF 이력서 다운로드, 고객(파트너) 로고 섹션
+ - Mobile: PWA-ready Expo app with same sections; ability to open contact form and call/email
+ - API: endpoints for:
+    POST /api/auth/login (returns JWT)
+    GET /api/profile (public profile)
+    GET /api/portfolio (list of projects / contracts)
+    POST /api/contact (stores message to DB and returns success)
+ - Admin: 간단한 /admin route protected by JWT for portfolio 관리 (CRUD)
+ - SEO: meta tags, opengraph, sitemap.xml generator for web
+ - Analytics: placeholder for Google Analytics / Plausible snippet (commented)
+ - Accessibility & responsiveness: basic ARIA and responsive layout
+
+4) UX / 디자인 지침
+ - Minimal, professional, maritime/blue accent (reflect cruise industry)
+ - Use Tailwind for styling, 2xl rounded cards, soft shadows, clear typography
+ - Provide sample content in Korean and English for each page
+ - Include downloadable PDF resume (sample) in public/
+
+5) DB schema (Prisma)
+ - User { id, email, passwordHash, name, role }
+ - Profile { id, userId, title, summary, location, contactEmail, phone, linkedin }
+ - Portfolio { id, title, description, year, partnerLogos: string[] }
+ - ContactMessage { id, name, email, message, createdAt }
+
+6) Dev & run scripts
+ - root README with commands:
+   - cd api && npm install && npx prisma migrate dev --name init && npm run dev
+   - cd web && npm install && npm run dev
+   - cd mobile && npm install && expo start
+ - Provide single-command start script for Replit that runs backend + web concurrently.
+
+7) Tests & Lint
+ - Basic ESLint + Prettier configuration for web & api
+ - One example unit test for API auth route (Jest)
+
+8) Security & env
+ - Use .env.example; do not include secrets
+ - Include instructions for setting JWT_SECRET and DATABASE_URL
+
+9) Documentation
+ - README with: 프로젝트 개요, 실행방법, 배포(일반적) 가이드, API 문서(간단), 환경변수 설명, 확장 제안 (B2B 플랫폼 연동, 상조회사 연계, 예약 시스템 연동)
+
+10) Deliverables (what I should produce now)
+ - Create all files above with meaningful starter code, sample data seeded (prisma/seed.ts with sample profile and 3 portfolio items), and clear comments where developer must customize.
+ - Ensure web App.tsx includes meta tags and sitemap endpoint.
+ - Ensure mobile app displays profile and contact; deep link to tel: and mailto:.
+
+Please output only project files and their content (no long prose) so Replit can generate the workspace. For any secrets, create .env.example and leave placeholder text. Keep code professional, well-commented, and minimal but complete for immediate run on Replit.
