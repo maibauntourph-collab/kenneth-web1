@@ -36,6 +36,7 @@ export const portfolios = pgTable("portfolios", {
   year: integer("year").notNull(),
   imageUrl: text("image_url"),
   technologies: text("technologies").array(),
+  technologiesEn: text("technologies_en").array(),
   isPublished: boolean("is_published").default(true),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),

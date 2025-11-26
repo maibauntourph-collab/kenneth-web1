@@ -187,7 +187,7 @@ export default function Home() {
                     {language === "en" && project.descriptionEn ? project.descriptionEn : project.description}
                   </p>
                   <div className="flex flex-wrap gap-2 mb-4">
-                    {project.technologies?.map((tech, techIndex) => (
+                    {(language === "en" && project.technologiesEn ? project.technologiesEn : project.technologies)?.map((tech, techIndex) => (
                       <Badge key={techIndex} variant="secondary" data-testid={`portfolio-tech-${project.id}-${techIndex}`}>
                         {tech}
                       </Badge>
