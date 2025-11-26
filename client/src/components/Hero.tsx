@@ -30,7 +30,7 @@ export default function Hero() {
                 <span className="text-lg" data-testid="hero-title">
                   {language === "ko" ? t("hero.title") : t("hero.title_en")}
                 </span>
-                <span className="text-base opacity-80" style={{ fontFamily: "Pacifico, cursive", fontWeight: 400, fontSize: "1.5rem" }} data-testid="hero-subtitle">
+                <span className="text-base opacity-80" data-testid="hero-subtitle">
                   {language === "ko" ? t("hero.subtitle") : t("hero.subtitle_en")}
                 </span>
               </div>
