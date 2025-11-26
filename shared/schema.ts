@@ -30,9 +30,9 @@ export const profiles = pgTable("profiles", {
 export const portfolios = pgTable("portfolios", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   title: text("title").notNull(),
-  titleEn: text("title_en").default(null),
+  titleEn: text("title_en"),
   description: text("description").notNull(),
-  descriptionEn: text("description_en").default(null),
+  descriptionEn: text("description_en"),
   year: integer("year").notNull(),
   imageUrl: text("image_url"),
   technologies: text("technologies").array(),

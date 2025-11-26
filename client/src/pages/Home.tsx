@@ -173,7 +173,7 @@ export default function Home() {
                 {project.imageUrl && (
                   <img 
                     src={project.imageUrl} 
-                    alt={project.title} 
+                    alt={language === "en" && project.titleEn ? project.titleEn : project.title} 
                     className="w-full h-48 object-cover" 
                     data-testid={`portfolio-image-${project.id}`}
                   />
