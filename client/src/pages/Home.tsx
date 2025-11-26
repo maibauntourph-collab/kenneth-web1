@@ -50,7 +50,7 @@ export default function Home() {
           <div className="max-w-4xl mx-auto">
             <div className="text-center space-y-4 mb-16">
               <h3 className="text-4xl font-bold text-foreground" data-testid="about-title">{t("home.about_title")}</h3>
-              <p className="text-xl text-muted-foreground">{language === "ko" ? "Career Overview" : "Career Overview"}</p>
+              <p className="text-xl text-muted-foreground">{language === "ko" ? "경력 개요" : "Career Overview"}</p>
             </div>
             
             <div className="grid md:grid-cols-2 gap-8 mb-16">
