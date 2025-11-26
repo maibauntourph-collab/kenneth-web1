@@ -19,19 +19,19 @@ export default function Hero() {
           <div className="space-y-8">
             <div className="space-y-4">
               <h2 className="text-5xl lg:text-6xl font-bold text-white leading-tight" data-testid="hero-name">
-                박광섭
+                KENNETH PARK
                 <br />
-                <span className="text-2xl lg:text-3xl font-normal opacity-90">Park Kwangseop</span>
+                <span className="text-2xl lg:text-3xl font-normal opacity-90">박광섭</span>
               </h2>
-              <div className="flex items-center space-x-3 text-white/90">
-                <div className="w-5 h-5 bg-white/20 rounded"></div>
-                <span className="text-lg" data-testid="hero-title">MyBAUN CEO</span>
+              <div className="flex flex-col space-y-1 text-white/90">
+                <span className="text-lg" data-testid="hero-title">Cruise Travel Specialist · Product/Content Strategist</span>
+                <span className="text-base opacity-80">TravelTech Advisor</span>
               </div>
             </div>
             
             <p className="text-xl text-white/90 leading-relaxed" data-testid="hero-summary">
-              해운업계 20년+ 경험의 전문가로서, 크루즈 산업과 해상 물류 분야에서 
-              혁신적인 비즈니스 솔루션을 제공합니다.
+              15년+ 크루즈 운영, 항구 물류, 온보드 에스코트, B2B/B2C 영업 및 OTA/플랫폼 개발 경험을 보유한 
+              크루즈 여행 전문가. 크루즈 도메인 전문성과 트래블테크 제품 전략을 결합한 하이브리드 역량을 갖추고 있습니다.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4">
@@ -94,8 +94,8 @@ export default function Hero() {
                     <div className="w-6 h-6 bg-white/20 rounded"></div>
                   </div>
                   <div>
-                    <p className="font-semibold text-sm" data-testid="hero-badge-title">Maritime Expert</p>
-                    <p className="text-xs text-muted-foreground" data-testid="hero-badge-experience">20+ Years</p>
+                    <p className="font-semibold text-sm" data-testid="hero-badge-title">Cruise Expert</p>
+                    <p className="text-xs text-muted-foreground" data-testid="hero-badge-experience">15+ Years</p>
                   </div>
                 </div>
               </div>

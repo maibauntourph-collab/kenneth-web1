@@ -1,75 +1,70 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Briefcase, Award, Trophy, Target, Users, Globe } from "lucide-react";
+import { Briefcase, Award, Trophy, Target, Users, Globe, Cpu, Video, MapPin } from "lucide-react";
 
 export default function About() {
-  const achievements = [
+  const keyStrengths = [
     {
       icon: Trophy,
-      title: "해운업계 혁신상",
-      year: "2022",
-      description: "디지털 트랜스포메이션을 통한 업계 혁신 기여",
+      title: "희귀한 하이브리드 역량",
+      year: "Unique",
+      description: "크루즈 현장 전문성 + 제품 설계 + 기술 이해를 결합한 독보적인 스킬셋",
+    },
+    {
+      icon: Cpu,
+      title: "시스템 설계 역량",
+      year: "Tech",
+      description: "루트, POI, 지오펜스, 오프라인 패키지 등 완전한 시스템 설계 능력",
     },
     {
       icon: Target,
-      title: "연매출 200억원 달성",
-      year: "2023",
-      description: "효율적인 비즈니스 모델을 통한 지속적 성장",
-    },
-    {
-      icon: Users,
-      title: "글로벌 파트너 50+ 확보",
-      year: "2023",
-      description: "전 세계 주요 해운업체와의 전략적 파트너십 구축",
+      title: "실전 경험 기반 인사이트",
+      year: "Field",
+      description: "수백 회의 실제 온보드 경험에서 비롯된 실행 가능한 통찰력",
     },
     {
       icon: Globe,
-      title: "크루즈 운항 안전도 98%",
-      year: "2023",
-      description: "업계 최고 수준의 안전 관리 시스템 구축",
+      title: "크루즈 카테고리 런칭",
+      year: "Platform",
+      description: "모든 플랫폼을 위한 완전한 크루즈 카테고리 런칭 가능 (UX, 콘텐츠, 운영, 가격)",
     },
   ];
 
   const skills = [
-    "Strategic Planning",
-    "Business Development",
-    "Maritime Operations",
-    "Partnership Management",
-    "Digital Transformation",
-    "Risk Management",
-    "Team Leadership",
-    "International Trade",
-    "Supply Chain Management",
-    "Customer Relations",
-    "Financial Analysis",
-    "Regulatory Compliance",
+    "Cruise Operations & Port Logistics",
+    "Cruise Product Planning",
+    "OTA Platform Strategy",
+    "GPS Offline Audio Guide System",
+    "TravelTech Architecture (API, CMS, DB)",
+    "Content Creation (YouTube, TikTok)",
+    "B2B Contracting & Partnership",
+    "Customer Journey Design",
+    "Global Market Insight (Korea, SEA)",
+    "React, TypeScript, Replit",
+    "Royal Caribbean, MSC, Costa, Adora",
+    "Onboard Experience Optimization",
   ];
 
   const timeline = [
     {
-      year: "2024",
-      title: "MyBAUN CEO 취임",
-      description: "해운업계 혁신을 위한 새로운 도전 시작",
+      year: "2023-현재",
+      title: "TravelTech Consultant (Freelance)",
+      description: "스타트업 및 플랫폼 크루즈 카테고리 활성화 자문, GPS 오프라인 패키지 시스템 설계, Replit 기반 풀스택 MVP 구축",
     },
     {
-      year: "2020-2023",
-      title: "아시아 해운 컨설팅 이사",
-      description: "크루즈 산업 전문 컨설팅 및 디지털 혁신 선도",
+      year: "2010-2025",
+      title: "Founder / Product Lead – MyBaun Cruise & TourMoon",
+      description: "B2B/B2C 크루즈 멤버십 및 OTA 플랫폼 구축 운영, 크루즈 그룹 운영 및 항구 물류 관리, GPS 오프라인 오디오 가이드 개발",
     },
     {
-      year: "2015-2020",
-      title: "글로벌 로지스틱스 부장",
-      description: "해상 물류 최적화 및 글로벌 네트워크 구축",
+      year: "2010-현재",
+      title: "Freelance Cruise Escort & Product Manager",
+      description: "아시아 및 유럽 루트 대형 크루즈 그룹 에스코트, Royal Caribbean, MSC, Costa, Adora 전문",
     },
     {
-      year: "2010-2015",
-      title: "해운 무역 전문가",
-      description: "국제 해상 물류 및 무역 업무 전문성 확보",
-    },
-    {
-      year: "2004-2010",
-      title: "해운업계 진출",
-      description: "해운업계 기초 경험 축적 및 전문성 개발",
+      year: "7+ Years",
+      title: "Computer Programming (COBOL)",
+      description: "금융 시스템 경험, AI, React, TypeScript, 모바일 가이드 시스템 지속적 자기 학습",
     },
   ];
 
@@ -82,17 +77,21 @@ export default function About() {
             <h1 className="text-5xl font-bold text-foreground" data-testid="about-hero-title">About Me</h1>
             <div className="space-y-6">
               <h2 className="text-3xl font-semibold text-primary" data-testid="about-hero-name">
-                박광섭 (Park Kwangseop)
+                KENNETH PARK (박광섭)
               </h2>
               <p className="text-xl text-muted-foreground" data-testid="about-hero-role">
-                MyBAUN CEO | Maritime Industry Expert
+                Cruise Travel Specialist · Product/Content Strategist · TravelTech Advisor
               </p>
               <p className="text-lg leading-relaxed text-foreground max-w-3xl mx-auto" data-testid="about-hero-description">
-                20년 이상의 해운업계 경험을 바탕으로, 크루즈 산업과 해상 물류 분야에서 
-                혁신적인 비즈니스 솔루션을 제공하며 업계의 디지털 트랜스포메이션을 선도하고 있습니다.
-                지속가능한 해양 산업 발전을 위해 끊임없이 노력하며, 
-                글로벌 파트너들과 함께 미래 해운업계의 새로운 가능성을 만들어가고 있습니다.
+                15년 이상의 크루즈 운영, 항구 물류, 온보드 에스코트, B2B/B2C 영업 및 OTA/플랫폼 개발 경험을 보유한 
+                다이내믹하고 결과 지향적인 크루즈 여행 전문가입니다.
+                크루즈 도메인 전문성, 트래블테크 제품 전략, GPS 오프라인 가이드 시스템 아키텍처를 결합한 
+                강력한 하이브리드 역량을 갖추고 있습니다.
               </p>
+              <div className="flex items-center justify-center space-x-2 text-muted-foreground">
+                <MapPin className="w-4 h-4" />
+                <span>Korea / Cebu</span>
+              </div>
             </div>
           </div>
         </div>
@@ -121,29 +120,36 @@ export default function About() {
                     <li className="flex items-start space-x-3" data-testid="background-item-1">
                       <div className="w-2 h-2 bg-primary rounded-full mt-2"></div>
                       <div>
-                        <p className="font-medium text-foreground">Maritime Operations Management</p>
-                        <p className="text-sm text-muted-foreground">해상 운영 관리 및 최적화</p>
+                        <p className="font-medium text-foreground">Cruise Operations & Port Logistics</p>
+                        <p className="text-sm text-muted-foreground">Royal Caribbean, MSC, Costa, Adora 전문</p>
                       </div>
                     </li>
                     <li className="flex items-start space-x-3" data-testid="background-item-2">
                       <div className="w-2 h-2 bg-primary rounded-full mt-2"></div>
                       <div>
-                        <p className="font-medium text-foreground">Cruise Industry Consulting</p>
-                        <p className="text-sm text-muted-foreground">크루즈 산업 전문 컨설팅</p>
+                        <p className="font-medium text-foreground">Cruise Product Planning & OTA Platform Strategy</p>
+                        <p className="text-sm text-muted-foreground">0→1 크루즈 카테고리 구축 역량</p>
                       </div>
                     </li>
                     <li className="flex items-start space-x-3" data-testid="background-item-3">
                       <div className="w-2 h-2 bg-primary rounded-full mt-2"></div>
                       <div>
-                        <p className="font-medium text-foreground">Global Logistics Optimization</p>
-                        <p className="text-sm text-muted-foreground">글로벌 물류 최적화</p>
+                        <p className="font-medium text-foreground">GPS Offline Audio Guide System</p>
+                        <p className="text-sm text-muted-foreground">앱 + CMS + 패키지 시스템 설계</p>
                       </div>
                     </li>
                     <li className="flex items-start space-x-3" data-testid="background-item-4">
                       <div className="w-2 h-2 bg-primary rounded-full mt-2"></div>
                       <div>
-                        <p className="font-medium text-foreground">Strategic Partnership Development</p>
-                        <p className="text-sm text-muted-foreground">전략적 파트너십 개발</p>
+                        <p className="font-medium text-foreground">TravelTech Architecture</p>
+                        <p className="text-sm text-muted-foreground">API, CMS, DB, Replit 기반 개발</p>
+                      </div>
+                    </li>
+                    <li className="flex items-start space-x-3" data-testid="background-item-5">
+                      <div className="w-2 h-2 bg-primary rounded-full mt-2"></div>
+                      <div>
+                        <p className="font-medium text-foreground">Content Creation</p>
+                        <p className="text-sm text-muted-foreground">YouTube, TikTok, FB, 크루즈 교육 콘텐츠</p>
                       </div>
                     </li>
                   </ul>
@@ -163,30 +169,30 @@ export default function About() {
         </div>
       </section>
 
-      {/* Key Achievements */}
+      {/* Key Strengths & Value */}
       <section className="py-20 bg-muted/30" data-testid="about-achievements">
         <div className="container mx-auto px-6">
           <div className="max-w-6xl mx-auto">
             <div className="text-center space-y-4 mb-16">
-              <h3 className="text-4xl font-bold text-foreground" data-testid="achievements-title">Key Achievements</h3>
-              <p className="text-xl text-muted-foreground">주요 성과 및 업적</p>
+              <h3 className="text-4xl font-bold text-foreground" data-testid="achievements-title">Key Strengths & Value</h3>
+              <p className="text-xl text-muted-foreground">핵심 강점 및 가치</p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-8">
-              {achievements.map((achievement, index) => (
+              {keyStrengths.map((strength, index) => (
                 <Card key={index} className="shadow-lg" data-testid={`achievement-card-${index}`}>
                   <CardContent className="p-8">
                     <div className="flex items-start space-x-4">
                       <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                        <achievement.icon className="w-6 h-6 text-primary" />
+                        <strength.icon className="w-6 h-6 text-primary" />
                       </div>
                       <div className="space-y-2">
                         <div className="flex items-center space-x-2">
-                          <h4 className="text-xl font-semibold" data-testid={`achievement-title-${index}`}>{achievement.title}</h4>
-                          <Badge variant="secondary" data-testid={`achievement-year-${index}`}>{achievement.year}</Badge>
+                          <h4 className="text-xl font-semibold" data-testid={`achievement-title-${index}`}>{strength.title}</h4>
+                          <Badge variant="secondary" data-testid={`achievement-year-${index}`}>{strength.year}</Badge>
                         </div>
                         <p className="text-muted-foreground" data-testid={`achievement-description-${index}`}>
-                          {achievement.description}
+                          {strength.description}
                         </p>
                       </div>
                     </div>
