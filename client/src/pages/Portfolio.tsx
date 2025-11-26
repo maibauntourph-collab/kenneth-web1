@@ -54,7 +54,7 @@ export default function Portfolio() {
             <h1 className="text-5xl font-bold text-white" data-testid="portfolio-hero-title">{t("portfolio.title")}</h1>
             <p className="text-2xl text-white/90" data-testid="portfolio-hero-subtitle">{t("portfolio.subtitle")}</p>
             <p className="text-xl text-white/80 leading-relaxed max-w-3xl mx-auto" data-testid="portfolio-hero-description">
-              {language === "ko" ? "해운업계에서 진행한 주요 프로젝트들과 달성한 성과를 소개합니다. 혁신적인 솔루션과 전략적 파트너십을 통해 이룬 성공 사례들을 확인해보세요." : "Showcasing major projects and achievements in the maritime industry. Discover our success stories through innovative solutions and strategic partnerships."}
+              {t("portfolio.hero_description")}
             </p>
           </div>
         </div>
@@ -93,7 +93,7 @@ export default function Portfolio() {
                 <SelectValue placeholder={t("portfolio.year")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">{language === "ko" ? "모든 연도" : "All Years"}</SelectItem>
+                <SelectItem value="all">{t("portfolio.all_years")}</SelectItem>
                 {uniqueYears.map(year => (
                   <SelectItem key={year} value={year.toString()} data-testid={`year-option-${year}`}>
                     {year}
@@ -113,7 +113,7 @@ export default function Portfolio() {
               <div className="text-center py-20" data-testid="portfolio-empty">
                 <div className="text-6xl text-muted-foreground/50 mb-4">📂</div>
                 <h3 className="text-2xl font-semibold text-foreground mb-2">{t("portfolio.empty")}</h3>
-                <p className="text-muted-foreground">{language === "ko" ? "다른 검색어나 필터를 사용해보세요." : "Try different search terms or filters."}</p>
+                <p className="text-muted-foreground">{t("portfolio.empty_filter_tip")}</p>
               </div>
             ) : (
               <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
@@ -175,7 +175,7 @@ export default function Portfolio() {
                             className="text-primary hover:text-primary/80 p-0"
                             data-testid={`portfolio-details-${project.id}`}
                           >
-                            자세히 보기
+                            {t("portfolio.view_details")}
                             <ArrowRight className="w-4 h-4 ml-2" />
                           </Button>
                           <Button variant="ghost" size="sm" data-testid={`portfolio-external-${project.id}`}>
@@ -197,21 +197,21 @@ export default function Portfolio() {
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto text-center space-y-8">
             <h3 className="text-4xl font-bold text-white" data-testid="portfolio-cta-title">
-              다음 성공 프로젝트의 주인공이 되어보세요
+              {t("portfolio.cta_title")}
             </h3>
             <p className="text-xl text-white/90" data-testid="portfolio-cta-description">
-              검증된 전문성과 풍부한 경험을 바탕으로 귀하의 비즈니스 목표 달성을 지원하겠습니다.
+              {t("portfolio.cta_description")}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button className="bg-white text-primary hover:bg-white/90 px-8 py-4" data-testid="portfolio-cta-contact">
-                프로젝트 상담
+                {t("portfolio.cta_consult")}
               </Button>
               <Button 
                 variant="outline" 
                 className="border-2 border-white/30 text-white hover:bg-white/10 bg-transparent px-8 py-4"
                 data-testid="portfolio-cta-services"
               >
-                서비스 보기
+                {t("portfolio.cta_services")}
               </Button>
             </div>
           </div>
