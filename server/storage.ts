@@ -76,7 +76,9 @@ export class MemStorage implements IStorage {
       {
         id: randomUUID(),
         title: "아시아 크루즈 연합 구축",
+        titleEn: "Building Asian Cruise Alliance",
         description: "아시아 주요 크루즈 회사들과의 전략적 파트너십을 통해 통합 예약 시스템과 공동 마케팅 플랫폼을 구축했습니다.",
+        descriptionEn: "Established an integrated booking system and collaborative marketing platform through strategic partnerships with major Asian cruise companies.",
         year: 2023,
         imageUrl: "https://images.unsplash.com/photo-1521791136064-7986c2920216",
         technologies: ["크루즈", "파트너십", "플랫폼"],
@@ -87,7 +89,9 @@ export class MemStorage implements IStorage {
       {
         id: randomUUID(),
         title: "스마트 물류 시스템",
+        titleEn: "Smart Logistics System",
         description: "AI 기반 해상 물류 최적화 시스템을 개발하여 운송비를 30% 절감하고 배송 시간을 단축했습니다.",
+        descriptionEn: "Developed an AI-powered maritime logistics optimization system, reducing shipping costs by 30% and shortening delivery times.",
         year: 2022,
         imageUrl: "https://images.unsplash.com/photo-1586953293164-c8799c7cf6c8",
         technologies: ["AI", "물류", "최적화"],
@@ -98,7 +102,9 @@ export class MemStorage implements IStorage {
       {
         id: randomUUID(),
         title: "그린 쉬핑 이니셔티브",
+        titleEn: "Green Shipping Initiative",
         description: "친환경 연료 전환과 탄소 배출 감소를 위한 업계 최초의 종합 환경 관리 프로그램을 도입했습니다.",
+        descriptionEn: "Implemented the industry's first comprehensive environmental management program for eco-friendly fuel transition and carbon emission reduction.",
         year: 2021,
         imageUrl: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9",
         technologies: ["친환경", "탄소중립", "혁신"],

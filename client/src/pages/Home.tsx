@@ -180,11 +180,11 @@ export default function Home() {
                 )}
                 <CardContent className="p-8">
                   <div className="flex items-center justify-between mb-4">
-                    <h4 className="text-xl font-semibold" data-testid={`portfolio-title-${project.id}`}>{project.title}</h4>
+                    <h4 className="text-xl font-semibold" data-testid={`portfolio-title-${project.id}`}>{language === "en" && project.titleEn ? project.titleEn : project.title}</h4>
                     <span className="text-sm text-muted-foreground" data-testid={`portfolio-year-${project.id}`}>{project.year}</span>
                   </div>
                   <p className="text-muted-foreground mb-6" data-testid={`portfolio-description-${project.id}`}>
-                    {project.description}
+                    {language === "en" && project.descriptionEn ? project.descriptionEn : project.description}
                   </p>
                   <div className="flex flex-wrap gap-2 mb-4">
                     {project.technologies?.map((tech, techIndex) => (
