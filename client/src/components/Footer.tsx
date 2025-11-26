@@ -77,11 +77,11 @@ export default function Footer() {
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
                 <Mail className="w-4 h-4 opacity-80" />
-                <span className="text-sm opacity-80" data-testid="footer-email">ceo@mybaun.com</span>
+                <span className="text-sm opacity-80" data-testid="footer-email">jitnet57@gmail.com</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-4 h-4 opacity-80" />
-                <span className="text-sm opacity-80" data-testid="footer-phone">+82-10-1234-5678</span>
+                <span className="text-sm opacity-80" data-testid="footer-phone">+82-10-6797-5238</span>
               </div>
               <div className="flex space-x-4 pt-2">
                 <a 
@@ -99,7 +99,7 @@ export default function Footer() {
                   <Twitter className="w-5 h-5" />
                 </a>
                 <a 
-                  href="mailto:ceo@mybaun.com" 
+                  href="mailto:jitnet57@gmail.com" 
                   className="opacity-80 hover:opacity-100 transition-opacity"
                   data-testid="footer-social-email"
                 >
