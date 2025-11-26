@@ -1,19 +1,22 @@
 import { Link } from "wouter";
 import { Anchor, Mail, Phone, Linkedin, Twitter } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Footer() {
+  const { language, t } = useLanguage();
+
   const services = [
-    { name: "크루즈 컨설팅", href: "/services#cruise" },
-    { name: "해상 물류", href: "/services#logistics" },
-    { name: "B2B 파트너십", href: "/services#partnership" },
-    { name: "디지털 혁신", href: "/services#digital" },
+    { name: language === "ko" ? "크루즈 컨설팅" : "Cruise Consulting", href: "/services#cruise" },
+    { name: language === "ko" ? "해상 물류" : "Maritime Logistics", href: "/services#logistics" },
+    { name: "B2B Partnership", href: "/services#partnership" },
+    { name: language === "ko" ? "디지털 혁신" : "Digital Innovation", href: "/services#digital" },
   ];
 
   const company = [
-    { name: "About", href: "/about" },
-    { name: "Portfolio", href: "/portfolio" },
-    { name: "Contact", href: "/contact" },
-    { name: "Privacy Policy", href: "/privacy" },
+    { name: t("nav.about"), href: "/about" },
+    { name: t("nav.portfolio"), href: "/portfolio" },
+    { name: t("nav.contact"), href: "/contact" },
+    { name: language === "ko" ? "개인정보" : "Privacy Policy", href: "/privacy" },
   ];
 
   return (
@@ -26,18 +29,17 @@ export default function Footer() {
                 <Anchor className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h4 className="font-bold text-lg">박광섭</h4>
-                <p className="text-sm opacity-80">MyBAUN CEO</p>
+                <h4 className="font-bold text-lg">{t("footer.title")}</h4>
+                <p className="text-sm opacity-80">{t("footer.subtitle")}</p>
               </div>
             </div>
             <p className="text-sm opacity-80 leading-relaxed">
-              해운업계 혁신을 선도하는 MyBAUN의 CEO로서 
-              지속가능한 해양 산업 발전을 위해 노력하고 있습니다.
+              {t("footer.description")}
             </p>
           </div>
           
           <div>
-            <h5 className="font-semibold mb-4">Services</h5>
+            <h5 className="font-semibold mb-4">{t("footer.services")}</h5>
             <ul className="space-y-2 text-sm">
               {services.map((service) => (
                 <li key={service.href}>
@@ -54,7 +56,7 @@ export default function Footer() {
           </div>
           
           <div>
-            <h5 className="font-semibold mb-4">Company</h5>
+            <h5 className="font-semibold mb-4">{t("footer.company")}</h5>
             <ul className="space-y-2 text-sm">
               {company.map((item) => (
                 <li key={item.href}>
@@ -71,7 +73,7 @@ export default function Footer() {
           </div>
           
           <div>
-            <h5 className="font-semibold mb-4">Connect</h5>
+            <h5 className="font-semibold mb-4">{t("footer.connect")}</h5>
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
                 <Mail className="w-4 h-4 opacity-80" />
@@ -110,7 +112,7 @@ export default function Footer() {
         
         <div className="border-t border-white/20 mt-12 pt-8 text-center">
           <p className="text-sm opacity-80" data-testid="footer-copyright">
-            © 2024 박광섭 (Park Kwangseop) - MyBAUN CEO. All rights reserved.
+            {t("footer.copyright")}
           </p>
         </div>
       </div>

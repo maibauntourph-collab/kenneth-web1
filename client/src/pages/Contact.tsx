@@ -4,8 +4,10 @@ import { Button } from "@/components/ui/button";
 import ContactForm from "@/components/ContactForm";
 import { Mail, Phone, MapPin, Linkedin, Download, Clock, Globe, Users } from "lucide-react";
 import { type Profile } from "@shared/schema";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Contact() {
+  const { language, t } = useLanguage();
   const { data: profile } = useQuery<Profile>({
     queryKey: ["/api/profile"],
   });
@@ -22,44 +24,44 @@ export default function Contact() {
   const contactInfo = [
     {
       icon: Mail,
-      title: "이메일",
+      title: language === "ko" ? "이메일" : "Email",
       value: profile?.contactEmail || "ceo@mybaun.com",
       href: `mailto:${profile?.contactEmail || "ceo@mybaun.com"}`,
       color: "primary"
     },
     {
       icon: Phone,
-      title: "전화번호",
+      title: language === "ko" ? "전화번호" : "Phone",
       value: profile?.phone || "+82-10-1234-5678",
       href: `tel:${profile?.phone || "+82-10-1234-5678"}`,
       color: "secondary"
     },
     {
       icon: MapPin,
-      title: "위치",
-      value: profile?.location || "서울특별시 강남구",
-      subtitle: "Seoul, South Korea",
+      title: language === "ko" ? "위치" : "Location",
+      value: profile?.location || "Seoul, South Korea",
+      subtitle: "Korea / Cebu",
       color: "accent"
     },
     {
       icon: Linkedin,
       title: "LinkedIn",
-      value: "linkedin.com/in/park-kwangseop",
-      href: profile?.linkedin || "https://linkedin.com/in/park-kwangseop",
+      value: "linkedin.com/in/kenneth-park",
+      href: profile?.linkedin || "https://linkedin.com/in/kenneth-park",
       color: "primary"
     }
   ];
 
   const businessHours = [
-    { day: "월요일 - 금요일", time: "09:00 - 18:00" },
-    { day: "토요일", time: "09:00 - 13:00" },
-    { day: "일요일", time: "휴무" },
+    { day: language === "ko" ? "월요일 - 금요일" : "Monday - Friday", time: "09:00 - 18:00" },
+    { day: language === "ko" ? "토요일" : "Saturday", time: "09:00 - 13:00" },
+    { day: language === "ko" ? "일요일" : "Sunday", time: language === "ko" ? "휴무" : "Closed" },
   ];
 
   const stats = [
-    { icon: Users, label: "글로벌 파트너", value: "50+" },
-    { icon: Globe, label: "서비스 국가", value: "20+" },
-    { icon: Clock, label: "업계 경력", value: "20년+" },
+    { icon: Users, label: language === "ko" ? "글로벌 파트너" : "Global Partners", value: "50+" },
+    { icon: Globe, label: language === "ko" ? "서비스 국가" : "Service Countries", value: "20+" },
+    { icon: Clock, label: language === "ko" ? "업계 경력" : "Industry Experience", value: "15+" },
   ];
 
   return (
@@ -68,11 +70,10 @@ export default function Contact() {
       <section className="py-20 maritime-gradient hero-pattern" data-testid="contact-hero">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <h1 className="text-5xl font-bold text-white" data-testid="contact-hero-title">연락처</h1>
-            <p className="text-2xl text-white/90" data-testid="contact-hero-subtitle">Let's Connect</p>
+            <h1 className="text-5xl font-bold text-white" data-testid="contact-hero-title">{t("contact.title")}</h1>
+            <p className="text-2xl text-white/90" data-testid="contact-hero-subtitle">{t("contact.subtitle")}</p>
             <p className="text-xl text-white/80 leading-relaxed max-w-3xl mx-auto" data-testid="contact-hero-description">
-              해운업계의 새로운 기회를 함께 탐색해보세요. 
-              전문 컨설팅부터 전략적 파트너십까지, 언제든지 연락주시기 바랍니다.
+              {t("contact.description")}
             </p>
           </div>
         </div>
@@ -102,9 +103,9 @@ export default function Contact() {
             {/* Contact Information */}
             <div className="space-y-8">
               <div className="space-y-6">
-                <h2 className="text-3xl font-bold text-foreground" data-testid="contact-info-title">Contact Information</h2>
+                <h2 className="text-3xl font-bold text-foreground" data-testid="contact-info-title">{t("contact.info")}</h2>
                 <p className="text-lg text-muted-foreground" data-testid="contact-info-description">
-                  다양한 방법으로 연락하실 수 있습니다. 빠른 답변을 위해 이메일을 권장드립니다.
+                  {language === "ko" ? "다양한 방법으로 연락하실 수 있습니다. 빠른 답변을 위해 이메일을 권장드립니다." : "You can reach out through various channels. Email is recommended for faster responses."}
                 </p>
               </div>
 
@@ -156,7 +157,7 @@ export default function Contact() {
                     <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
                       <Clock className="w-6 h-6 text-primary" />
                     </div>
-                    <h3 className="text-xl font-semibold" data-testid="business-hours-title">영업 시간</h3>
+                    <h3 className="text-xl font-semibold" data-testid="business-hours-title">{t("contact.hours")}</h3>
                   </div>
                   <div className="space-y-3">
                     {businessHours.map((hours, index) => (

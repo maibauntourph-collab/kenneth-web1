@@ -4,18 +4,20 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Anchor, Menu, Download, Sun, Moon } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Header() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const { theme, setTheme } = useTheme();
+  const { language, t } = useLanguage();
 
   const navigation = [
-    { name: "홈", href: "/", label: "Home" },
-    { name: "소개", href: "/about", label: "About" },
-    { name: "서비스", href: "/services", label: "Services" },
-    { name: "포트폴리오", href: "/portfolio", label: "Portfolio" },
-    { name: "연락처", href: "/contact", label: "Contact" },
+    { name: t("nav.home"), href: "/", label: "Home" },
+    { name: t("nav.about"), href: "/about", label: "About" },
+    { name: t("nav.services"), href: "/services", label: "Services" },
+    { name: t("nav.portfolio"), href: "/portfolio", label: "Portfolio" },
+    { name: t("nav.contact"), href: "/contact", label: "Contact" },
   ];
 
   const handleDownloadResume = () => {
@@ -62,7 +64,7 @@ export default function Header() {
               data-testid="button-download-resume"
             >
               <Download className="w-4 h-4 mr-2" />
-              이력서 다운로드
+              {t("header.resume")}
             </Button>
             <Button
               variant="ghost"
@@ -113,7 +115,7 @@ export default function Header() {
                     data-testid="button-download-resume-mobile"
                   >
                     <Download className="w-4 h-4 mr-2" />
-                    이력서 다운로드
+                    {t("header.resume")}
                   </Button>
                 </div>
               </SheetContent>
