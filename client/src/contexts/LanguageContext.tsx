@@ -107,6 +107,13 @@ const translations: Record<Language, Record<string, string>> = {
     "home.cta_description": "해운업계의 미래를 함께 만들어갈 혁신적인 파트너십을 제안해보세요. 새로운 기회와 가능성을 함께 탐색하겠습니다.",
     "home.partnership_btn": "파트너십 제안",
     "home.meeting_btn": "미팅 예약",
+    "contact.resume_title": "이력서 다운로드",
+    "contact.resume_description": "상세한 경력 사항과 프로젝트 내역을 확인하실 수 있습니다.",
+    "contact.download_pdf": "PDF 다운로드",
+    "contact.map_title": "위치",
+    "contact.map_description": "서울 강남구에 위치하고 있습니다",
+    "contact.map_city": "서울특별시 강남구",
+    "contact.map_country": "Seoul, South Korea",
   },
   en: {
     "hero.name": "박광섭",
@@ -204,6 +211,13 @@ const translations: Record<Language, Record<string, string>> = {
     "home.cta_description": "Propose innovative partnerships to shape the future of the maritime industry together. Let's explore new opportunities and possibilities together.",
     "home.partnership_btn": "Propose Partnership",
     "home.meeting_btn": "Schedule Meeting",
+    "contact.resume_title": "Download Resume",
+    "contact.resume_description": "View detailed career information and project portfolio.",
+    "contact.download_pdf": "Download PDF",
+    "contact.map_title": "Location",
+    "contact.map_description": "Located in Gangnam-gu, Seoul",
+    "contact.map_city": "Seoul, Gangnam-gu",
+    "contact.map_country": "Seoul, South Korea",
   },
 };
 

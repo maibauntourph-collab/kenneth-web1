@@ -25,15 +25,15 @@ export default function Contact() {
     {
       icon: Mail,
       title: language === "ko" ? "이메일" : "Email",
-      value: profile?.contactEmail || "ceo@mybaun.com",
-      href: `mailto:${profile?.contactEmail || "ceo@mybaun.com"}`,
+      value: profile?.contactEmail || "jitnet57@gmail.com",
+      href: `mailto:${profile?.contactEmail || "jitnet57@gmail.com"}`,
       color: "primary"
     },
     {
       icon: Phone,
       title: language === "ko" ? "전화번호" : "Phone",
-      value: profile?.phone || "+82-10-1234-5678",
-      href: `tel:${profile?.phone || "+82-10-1234-5678"}`,
+      value: profile?.phone || "+82-10-6797-5238",
+      href: `tel:${profile?.phone || "+82-10-6797-5238"}`,
       color: "secondary"
     },
     {
@@ -179,9 +179,9 @@ export default function Contact() {
                         <Download className="w-6 h-6 text-primary" />
                       </div>
                       <div>
-                        <h3 className="text-xl font-semibold" data-testid="resume-title">이력서 다운로드</h3>
+                        <h3 className="text-xl font-semibold" data-testid="resume-title">{t("contact.resume_title")}</h3>
                         <p className="text-sm text-muted-foreground" data-testid="resume-description">
-                          상세한 경력 사항과 프로젝트 내역을 확인하실 수 있습니다.
+                          {t("contact.resume_description")}
                         </p>
                       </div>
                     </div>
@@ -191,7 +191,7 @@ export default function Contact() {
                       data-testid="button-download-resume"
                     >
                       <Download className="w-4 h-4 mr-2" />
-                      PDF 다운로드
+                      {t("contact.download_pdf")}
                     </Button>
                   </div>
                 </CardContent>
