@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Download, Mail, Phone, Linkedin } from "lucide-react";
 import { Link } from "wouter";
+import profileImage from "@assets/박광섭 프로필사진_1764143552594.png";
 
 export default function Hero() {
   const handleDownloadResume = () => {
@@ -83,7 +84,7 @@ export default function Hero() {
           <div className="flex justify-center lg:justify-end">
             <div className="relative">
               <img 
-                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&h=600" 
+                src={profileImage}
                 alt="박광섭 CEO 프로필 사진" 
                 className="w-80 h-96 object-cover rounded-3xl shadow-2xl border-4 border-white/20" 
                 data-testid="hero-profile-image"
