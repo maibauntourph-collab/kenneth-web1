@@ -7,8 +7,10 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ArrowRight, Search, Calendar, ExternalLink } from "lucide-react";
 import { type Portfolio } from "@shared/schema";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Portfolio() {
+  const { language, t } = useLanguage();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedYear, setSelectedYear] = useState<string>("all");
 
@@ -26,10 +28,10 @@ export default function Portfolio() {
   const uniqueYears = Array.from(new Set(portfolios?.map(p => p.year) || [])).sort((a, b) => b - a);
 
   const stats = [
-    { label: "총 프로젝트", value: portfolios?.length || 0 },
-    { label: "성공률", value: "98%" },
-    { label: "글로벌 파트너", value: "50+" },
-    { label: "연간 매출", value: "200억+" },
+    { label: language === "ko" ? "총 프로젝트" : "Total Projects", value: portfolios?.length || 0 },
+    { label: language === "ko" ? "성공률" : "Success Rate", value: "98%" },
+    { label: language === "ko" ? "글로벌 파트너" : "Global Partners", value: "50+" },
+    { label: language === "ko" ? "연간 매출" : "Annual Revenue", value: "200억+" },
   ];
 
   if (isLoading) {
@@ -37,7 +39,7 @@ export default function Portfolio() {
       <div className="pt-20 min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin w-8 h-8 border-2 border-primary border-t-transparent rounded-full mx-auto mb-4"></div>
-          <p className="text-muted-foreground">프로젝트를 불러오는 중...</p>
+          <p className="text-muted-foreground">{language === "ko" ? "프로젝트를 불러오는 중..." : "Loading projects..."}</p>
         </div>
       </div>
     );
@@ -49,11 +51,10 @@ export default function Portfolio() {
       <section className="py-20 maritime-gradient hero-pattern" data-testid="portfolio-hero">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <h1 className="text-5xl font-bold text-white" data-testid="portfolio-hero-title">Portfolio</h1>
-            <p className="text-2xl text-white/90" data-testid="portfolio-hero-subtitle">주요 프로젝트 & 성과</p>
+            <h1 className="text-5xl font-bold text-white" data-testid="portfolio-hero-title">{t("portfolio.title")}</h1>
+            <p className="text-2xl text-white/90" data-testid="portfolio-hero-subtitle">{t("portfolio.subtitle")}</p>
             <p className="text-xl text-white/80 leading-relaxed max-w-3xl mx-auto" data-testid="portfolio-hero-description">
-              해운업계에서 진행한 주요 프로젝트들과 달성한 성과를 소개합니다. 
-              혁신적인 솔루션과 전략적 파트너십을 통해 이룬 성공 사례들을 확인해보세요.
+              {language === "ko" ? "해운업계에서 진행한 주요 프로젝트들과 달성한 성과를 소개합니다. 혁신적인 솔루션과 전략적 파트너십을 통해 이룬 성공 사례들을 확인해보세요." : "Showcasing major projects and achievements in the maritime industry. Discover our success stories through innovative solutions and strategic partnerships."}
             </p>
           </div>
         </div>
@@ -80,7 +81,7 @@ export default function Portfolio() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
               <Input
-                placeholder="프로젝트 검색..."
+                placeholder={t("portfolio.search")}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"
@@ -89,10 +90,10 @@ export default function Portfolio() {
             </div>
             <Select value={selectedYear} onValueChange={setSelectedYear}>
               <SelectTrigger className="sm:w-48" data-testid="portfolio-year-filter">
-                <SelectValue placeholder="연도 선택" />
+                <SelectValue placeholder={t("portfolio.year")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">모든 연도</SelectItem>
+                <SelectItem value="all">{language === "ko" ? "모든 연도" : "All Years"}</SelectItem>
                 {uniqueYears.map(year => (
                   <SelectItem key={year} value={year.toString()} data-testid={`year-option-${year}`}>
                     {year}
@@ -111,8 +112,8 @@ export default function Portfolio() {
             {filteredPortfolios.length === 0 ? (
               <div className="text-center py-20" data-testid="portfolio-empty">
                 <div className="text-6xl text-muted-foreground/50 mb-4">📂</div>
-                <h3 className="text-2xl font-semibold text-foreground mb-2">검색 결과가 없습니다</h3>
-                <p className="text-muted-foreground">다른 검색어나 필터를 사용해보세요.</p>
+                <h3 className="text-2xl font-semibold text-foreground mb-2">{t("portfolio.empty")}</h3>
+                <p className="text-muted-foreground">{language === "ko" ? "다른 검색어나 필터를 사용해보세요." : "Try different search terms or filters."}</p>
               </div>
             ) : (
               <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">

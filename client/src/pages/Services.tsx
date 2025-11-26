@@ -3,72 +3,111 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
 import { Ship, Truck, Users, Zap, Shield, Globe, ArrowRight, CheckCircle } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Services() {
+  const { language, t } = useLanguage();
+
   const services = [
     {
       id: "cruise",
       icon: Ship,
-      title: "크루즈 운영 컨설팅",
+      title: language === "ko" ? "크루즈 운영 컨설팅" : "Cruise Operations Consulting",
       subtitle: "Cruise Operations Consulting",
-      description: "크루즈선 운영의 모든 단계에서 최적화된 솔루션을 제공하여 안전하고 효율적인 운항을 지원합니다.",
-      features: [
+      description: language === "ko" ? "크루즈선 운영의 모든 단계에서 최적화된 솔루션을 제공하여 안전하고 효율적인 운항을 지원합니다." : "Providing optimized solutions at every stage of cruise operations to ensure safe and efficient navigation.",
+      features: language === "ko" ? [
         "운항 스케줄링 최적화",
         "안전 관리 시스템 구축",
         "승객 서비스 품질 향상",
         "운영 비용 절감",
         "규제 준수 관리",
         "위험 관리 시스템"
+      ] : [
+        "Route scheduling optimization",
+        "Safety management system",
+        "Passenger service excellence",
+        "Operational cost reduction",
+        "Regulatory compliance",
+        "Risk management system"
       ],
-      benefits: [
+      benefits: language === "ko" ? [
         "운영 효율성 30% 향상",
         "안전 사고 95% 감소",
         "고객 만족도 증대",
         "비용 절감 효과"
+      ] : [
+        "30% operational efficiency increase",
+        "95% reduction in safety incidents",
+        "Enhanced customer satisfaction",
+        "Cost savings"
       ],
       color: "primary"
     },
     {
       id: "logistics",
       icon: Truck,
-      title: "해상 물류 관리",
+      title: language === "ko" ? "해상 물류 관리" : "Maritime Logistics Management",
       subtitle: "Maritime Logistics Management",
-      description: "글로벌 해상 물류 네트워크를 통해 효율적이고 경제적인 화물 운송 솔루션을 제공합니다.",
-      features: [
+      description: language === "ko" ? "글로벌 해상 물류 네트워크를 통해 효율적이고 경제적인 화물 운송 솔루션을 제공합니다." : "Providing efficient and cost-effective cargo transportation solutions through a global maritime network.",
+      features: language === "ko" ? [
         "화물 추적 및 모니터링",
         "운송비 최적화",
         "통관 지원 서비스",
         "창고 관리 시스템",
         "리스크 관리",
         "실시간 데이터 분석"
+      ] : [
+        "Cargo tracking & monitoring",
+        "Transportation cost optimization",
+        "Customs clearance support",
+        "Warehouse management",
+        "Risk management",
+        "Real-time data analytics"
       ],
-      benefits: [
+      benefits: language === "ko" ? [
         "물류 비용 25% 절감",
         "배송 시간 단축",
         "재고 최적화",
         "투명한 추적 시스템"
+      ] : [
+        "25% logistics cost reduction",
+        "Faster shipping time",
+        "Inventory optimization",
+        "Transparent tracking system"
       ],
       color: "secondary"
     },
     {
       id: "partnership",
       icon: Users,
-      title: "B2B 파트너십",
+      title: language === "ko" ? "B2B 파트너십" : "B2B Partnership",
       subtitle: "Strategic Business Partnership",
-      description: "해운업계 전문 네트워크를 활용하여 전략적 비즈니스 파트너십을 구축합니다.",
-      features: [
+      description: language === "ko" ? "해운업계 전문 네트워크를 활용하여 전략적 비즈니스 파트너십을 구축합니다." : "Building strategic business partnerships leveraging industry-specific maritime networks.",
+      features: language === "ko" ? [
         "파트너 발굴 및 매칭",
         "계약 협상 지원",
         "관계 관리 시스템",
         "성과 모니터링",
         "리스크 평가",
         "상호 이익 극대화"
+      ] : [
+        "Partner identification & matching",
+        "Contract negotiation support",
+        "Relationship management",
+        "Performance monitoring",
+        "Risk assessment",
+        "Mutual benefit maximization"
       ],
-      benefits: [
+      benefits: language === "ko" ? [
         "새로운 시장 진출",
         "비즈니스 기회 확대",
         "리스크 분산",
         "상호 시너지 창출"
+      ] : [
+        "New market entry",
+        "Business opportunity expansion",
+        "Risk diversification",
+        "Mutual synergy creation"
       ],
       color: "accent"
     }
@@ -77,18 +116,18 @@ export default function Services() {
   const additionalServices = [
     {
       icon: Zap,
-      title: "디지털 트랜스포메이션",
-      description: "최신 기술을 활용한 해운업계 디지털 혁신 지원"
+      title: language === "ko" ? "디지털 트랜스포메이션" : "Digital Transformation",
+      description: language === "ko" ? "최신 기술을 활용한 해운업계 디지털 혁신 지원" : "Support maritime industry digital innovation using cutting-edge technology"
     },
     {
       icon: Shield,
-      title: "컴플라이언스 관리",
-      description: "국제 해운 규정 준수 및 리스크 관리"
+      title: language === "ko" ? "컴플라이언스 관리" : "Compliance Management",
+      description: language === "ko" ? "국제 해운 규정 준수 및 리스크 관리" : "International maritime regulation compliance and risk management"
     },
     {
       icon: Globe,
-      title: "글로벌 네트워킹",
-      description: "전 세계 해운업계 네트워크 연결 및 확장"
+      title: language === "ko" ? "글로벌 네트워킹" : "Global Networking",
+      description: language === "ko" ? "전 세계 해운업계 네트워크 연결 및 확장" : "Connecting and expanding global maritime industry networks"
     }
   ];
 
@@ -98,11 +137,10 @@ export default function Services() {
       <section className="py-20 maritime-gradient hero-pattern" data-testid="services-hero">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <h1 className="text-5xl font-bold text-white" data-testid="services-hero-title">서비스 영역</h1>
-            <p className="text-2xl text-white/90" data-testid="services-hero-subtitle">Business Services</p>
+            <h1 className="text-5xl font-bold text-white" data-testid="services-hero-title">{t("services.title")}</h1>
+            <p className="text-2xl text-white/90" data-testid="services-hero-subtitle">{t("services.subtitle")}</p>
             <p className="text-xl text-white/80 leading-relaxed max-w-3xl mx-auto" data-testid="services-hero-description">
-              20년 이상의 해운업계 전문성을 바탕으로 크루즈 운영, 해상 물류, 전략적 파트너십 등 
-              종합적인 비즈니스 솔루션을 제공합니다.
+              {t("services.description")}
             </p>
           </div>
         </div>
@@ -133,7 +171,7 @@ export default function Services() {
 
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
-                      <h4 className="font-semibold mb-3 text-foreground" data-testid={`service-features-title-${service.id}`}>주요 서비스</h4>
+                      <h4 className="font-semibold mb-3 text-foreground" data-testid={`service-features-title-${service.id}`}>{t("services.features")}</h4>
                       <ul className="space-y-2">
                         {service.features.map((feature, featureIndex) => (
                           <li key={featureIndex} className="flex items-center space-x-2" data-testid={`service-feature-${service.id}-${featureIndex}`}>
@@ -145,7 +183,7 @@ export default function Services() {
                     </div>
                     
                     <div>
-                      <h4 className="font-semibold mb-3 text-foreground" data-testid={`service-benefits-title-${service.id}`}>기대 효과</h4>
+                      <h4 className="font-semibold mb-3 text-foreground" data-testid={`service-benefits-title-${service.id}`}>{t("services.benefits")}</h4>
                       <ul className="space-y-2">
                         {service.benefits.map((benefit, benefitIndex) => (
                           <li key={benefitIndex} className="flex items-center space-x-2" data-testid={`service-benefit-${service.id}-${benefitIndex}`}>
@@ -159,7 +197,7 @@ export default function Services() {
 
                   <Link href="/contact">
                     <Button className={`${service.color === 'primary' ? 'bg-primary hover:bg-primary/90' : service.color === 'secondary' ? 'bg-secondary hover:bg-secondary/90' : 'bg-accent hover:bg-accent/90'} text-white`} data-testid={`service-contact-${service.id}`}>
-                      상담 문의
+                      {t("services.consult")}
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
                   </Link>
