@@ -39,7 +39,9 @@ export default function Header() {
                 <Anchor className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="font-bold text-lg text-foreground">박광섭</h1>
+                <h1 className="text-lg text-foreground" style={{ fontFamily: "Pacifico, cursive", fontWeight: 400 }}>
+                  {language === "ko" ? "박광섭" : "Kenneth Park"}
+                </h1>
                 <p className="text-xs text-muted-foreground">MyBAUN CEO</p>
               </div>
             </div>
