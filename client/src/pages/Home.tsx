@@ -6,8 +6,11 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { Briefcase, Award, Trophy, Ship, Truck, Users, ArrowRight, Handshake, Calendar } from "lucide-react";
 import { type Profile, type Portfolio } from "@shared/schema";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Home() {
+  const { language, t } = useLanguage();
+
   const { data: profile } = useQuery<Profile>({
     queryKey: ["/api/profile"],
   });
@@ -19,21 +22,21 @@ export default function Home() {
   const services = [
     {
       icon: Ship,
-      title: "크루즈 운영 컨설팅",
-      description: "크루즈선 운영의 모든 단계에서 최적화된 솔루션을 제공하여 안전하고 효율적인 운항을 지원합니다.",
-      features: ["운항 스케줄링", "안전 관리 시스템", "승객 서비스 최적화"],
+      title: t("home.service_cruise"),
+      description: t("home.service_cruise_desc"),
+      features: [t("home.service_cruise_f1"), t("home.service_cruise_f2"), t("home.service_cruise_f3")],
     },
     {
       icon: Truck,
-      title: "해상 물류 관리",
-      description: "글로벌 해상 물류 네트워크를 통해 효율적이고 경제적인 화물 운송 솔루션을 제공합니다.",
-      features: ["화물 추적 시스템", "운송비 최적화", "통관 지원"],
+      title: t("home.service_logistics"),
+      description: t("home.service_logistics_desc"),
+      features: [t("home.service_logistics_f1"), t("home.service_logistics_f2"), t("home.service_logistics_f3")],
     },
     {
       icon: Users,
-      title: "B2B 파트너십",
-      description: "해운업계 전문 네트워크를 활용하여 전략적 비즈니스 파트너십을 구축합니다.",
-      features: ["파트너 매칭", "계약 협상 지원", "관계 관리"],
+      title: t("home.service_partnership"),
+      description: t("home.service_partnership_desc"),
+      features: [t("home.service_partnership_f1"), t("home.service_partnership_f2"), t("home.service_partnership_f3")],
     },
   ];
 
@@ -46,8 +49,8 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center space-y-4 mb-16">
-              <h3 className="text-4xl font-bold text-foreground" data-testid="about-title">경력 요약</h3>
-              <p className="text-xl text-muted-foreground">Career Overview</p>
+              <h3 className="text-4xl font-bold text-foreground" data-testid="about-title">{t("home.about_title")}</h3>
+              <p className="text-xl text-muted-foreground">{language === "ko" ? "Career Overview" : "Career Overview"}</p>
             </div>
             
             <div className="grid md:grid-cols-2 gap-8 mb-16">
@@ -57,24 +60,24 @@ export default function Home() {
                     <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
                       <Briefcase className="w-6 h-6 text-primary" />
                     </div>
-                    <h4 className="text-xl font-semibold" data-testid="about-background-title">Professional Background</h4>
+                    <h4 className="text-xl font-semibold" data-testid="about-background-title">{language === "ko" ? "Professional Background" : "Professional Background"}</h4>
                   </div>
                   <ul className="space-y-3 text-muted-foreground">
                     <li className="flex items-start space-x-3" data-testid="about-background-item-1">
                       <div className="w-5 h-5 bg-primary/20 rounded-full mt-0.5 flex-shrink-0"></div>
-                      <span>해운업계 20년+ 경험</span>
+                      <span>{t("home.background_item_1")}</span>
                     </li>
                     <li className="flex items-start space-x-3" data-testid="about-background-item-2">
                       <div className="w-5 h-5 bg-primary/20 rounded-full mt-0.5 flex-shrink-0"></div>
-                      <span>크루즈 산업 전문 컨설팅</span>
+                      <span>{t("home.background_item_2")}</span>
                     </li>
                     <li className="flex items-start space-x-3" data-testid="about-background-item-3">
                       <div className="w-5 h-5 bg-primary/20 rounded-full mt-0.5 flex-shrink-0"></div>
-                      <span>국제 해상 물류 관리</span>
+                      <span>{t("home.background_item_3")}</span>
                     </li>
                     <li className="flex items-start space-x-3" data-testid="about-background-item-4">
                       <div className="w-5 h-5 bg-primary/20 rounded-full mt-0.5 flex-shrink-0"></div>
-                      <span>B2B 파트너십 개발</span>
+                      <span>{t("home.background_item_4")}</span>
                     </li>
                   </ul>
                 </CardContent>
@@ -86,24 +89,24 @@ export default function Home() {
                     <div className="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center">
                       <Award className="w-6 h-6 text-secondary" />
                     </div>
-                    <h4 className="text-xl font-semibold" data-testid="about-achievements-title">Key Achievements</h4>
+                    <h4 className="text-xl font-semibold" data-testid="about-achievements-title">{language === "ko" ? "Key Achievements" : "Key Achievements"}</h4>
                   </div>
                   <ul className="space-y-3 text-muted-foreground">
                     <li className="flex items-start space-x-3" data-testid="about-achievement-item-1">
                       <Trophy className="w-5 h-5 text-secondary mt-0.5 flex-shrink-0" />
-                      <span>해운업계 혁신상 수상 (2022)</span>
+                      <span>{t("home.achievement_item_1")}</span>
                     </li>
                     <li className="flex items-start space-x-3" data-testid="about-achievement-item-2">
                       <Trophy className="w-5 h-5 text-secondary mt-0.5 flex-shrink-0" />
-                      <span>연매출 200억원 달성</span>
+                      <span>{t("home.achievement_item_2")}</span>
                     </li>
                     <li className="flex items-start space-x-3" data-testid="about-achievement-item-3">
                       <Trophy className="w-5 h-5 text-secondary mt-0.5 flex-shrink-0" />
-                      <span>글로벌 파트너 50+ 확보</span>
+                      <span>{t("home.achievement_item_3")}</span>
                     </li>
                     <li className="flex items-start space-x-3" data-testid="about-achievement-item-4">
                       <Trophy className="w-5 h-5 text-secondary mt-0.5 flex-shrink-0" />
-                      <span>크루즈 운항 안전도 98% 달성</span>
+                      <span>{t("home.achievement_item_4")}</span>
                     </li>
                   </ul>
                 </CardContent>
@@ -112,11 +115,9 @@ export default function Home() {
 
             <div className="bg-gradient-to-r from-primary/5 to-secondary/5 rounded-2xl p-8 border border-border">
               <div className="bg-white/90 dark:bg-card/90 backdrop-blur-sm rounded-xl p-6">
-                <h4 className="text-2xl font-bold mb-4" data-testid="about-vision-title">Vision & Mission</h4>
+                <h4 className="text-2xl font-bold mb-4" data-testid="about-vision-title">{t("home.vision_title")}</h4>
                 <p className="text-lg text-muted-foreground leading-relaxed" data-testid="about-vision-content">
-                  "해양 산업의 디지털 혁신을 통해 지속가능한 미래를 만들어가겠습니다. 
-                  고객과 파트너의 성공이 곧 우리의 성공이라는 신념으로, 
-                  최고 수준의 서비스와 솔루션을 제공하겠습니다."
+                  {t("home.vision_content")}
                 </p>
               </div>
             </div>
@@ -128,8 +129,8 @@ export default function Home() {
       <section className="py-20 bg-muted/30" data-testid="section-services">
         <div className="container mx-auto px-6">
           <div className="text-center space-y-4 mb-16">
-            <h3 className="text-4xl font-bold text-foreground" data-testid="services-title">서비스 영역</h3>
-            <p className="text-xl text-muted-foreground">Business Services</p>
+            <h3 className="text-4xl font-bold text-foreground" data-testid="services-title">{t("home.services_title")}</h3>
+            <p className="text-xl text-muted-foreground">{language === "ko" ? "Business Services" : "Business Services"}</p>
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -162,8 +163,8 @@ export default function Home() {
       <section className="py-20 bg-background" data-testid="section-portfolio">
         <div className="container mx-auto px-6">
           <div className="text-center space-y-4 mb-16">
-            <h3 className="text-4xl font-bold text-foreground" data-testid="portfolio-title">주요 프로젝트</h3>
-            <p className="text-xl text-muted-foreground">Portfolio & Achievements</p>
+            <h3 className="text-4xl font-bold text-foreground" data-testid="portfolio-title">{t("home.portfolio_title")}</h3>
+            <p className="text-xl text-muted-foreground">{language === "ko" ? "Portfolio & Achievements" : "Portfolio & Achievements"}</p>
           </div>
           
           <div className="grid lg:grid-cols-2 gap-8">
@@ -193,7 +194,7 @@ export default function Home() {
                     ))}
                   </div>
                   <Button variant="ghost" className="p-0 text-primary hover:text-primary/80" data-testid={`portfolio-details-${project.id}`}>
-                    <span>자세히 보기</span>
+                    <span>{t("home.portfolio_details")}</span>
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </CardContent>
@@ -204,7 +205,7 @@ export default function Home() {
           <div className="text-center mt-12">
             <Link href="/portfolio">
               <Button className="bg-primary text-primary-foreground hover:bg-primary/90" data-testid="button-view-all-portfolio">
-                모든 프로젝트 보기
+                {t("home.portfolio_view_all")}
               </Button>
             </Link>
           </div>
@@ -215,8 +216,8 @@ export default function Home() {
       <section className="py-20 bg-muted/30" data-testid="section-partners">
         <div className="container mx-auto px-6">
           <div className="text-center space-y-4 mb-16">
-            <h3 className="text-4xl font-bold text-foreground" data-testid="partners-title">파트너사</h3>
-            <p className="text-xl text-muted-foreground">Trusted Partners</p>
+            <h3 className="text-4xl font-bold text-foreground" data-testid="partners-title">{t("home.partners_title")}</h3>
+            <p className="text-xl text-muted-foreground">{language === "ko" ? "Trusted Partners" : "Trusted Partners"}</p>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center">
@@ -233,8 +234,7 @@ export default function Home() {
           
           <div className="text-center mt-12">
             <p className="text-muted-foreground" data-testid="partners-stats">
-              <span className="font-semibold text-primary">50+</span> 글로벌 파트너사와 함께 
-              <span className="font-semibold text-secondary">20+</span> 국가에서 서비스하고 있습니다.
+              {t("home.partners_stats")}
             </p>
           </div>
         </div>
@@ -245,17 +245,16 @@ export default function Home() {
         <div className="container mx-auto px-6 text-center">
           <div className="max-w-3xl mx-auto space-y-8">
             <h3 className="text-4xl font-bold text-white" data-testid="cta-title">
-              함께 성장할 파트너를 찾고 있습니다
+              {t("home.cta_title")}
             </h3>
             <p className="text-xl text-white/90 leading-relaxed" data-testid="cta-description">
-              해운업계의 미래를 함께 만들어갈 혁신적인 파트너십을 제안해보세요. 
-              새로운 기회와 가능성을 함께 탐색하겠습니다.
+              {t("home.cta_description")}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact">
                 <Button className="bg-white text-primary hover:bg-white/90" data-testid="button-partnership">
                   <Handshake className="w-5 h-5 mr-2" />
-                  파트너십 제안
+                  {t("home.partnership_btn")}
                 </Button>
               </Link>
               <Link href="/contact">
@@ -265,7 +264,7 @@ export default function Home() {
                   data-testid="button-meeting"
                 >
                   <Calendar className="w-5 h-5 mr-2" />
-                  미팅 예약
+                  {t("home.meeting_btn")}
                 </Button>
               </Link>
             </div>
