@@ -10,7 +10,7 @@ export default function Header() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const { theme, setTheme } = useTheme();
-  const { language, t } = useLanguage();
+  const { language, setLanguage, t } = useLanguage();
 
   const navigation = [
     { name: t("nav.home"), href: "/", label: "Home" },
@@ -66,6 +66,26 @@ export default function Header() {
               <Download className="w-4 h-4 mr-2" />
               {t("header.resume")}
             </Button>
+            <div className="flex gap-1">
+              <Button
+                onClick={() => setLanguage("ko")}
+                variant={language === "ko" ? "default" : "ghost"}
+                size="sm"
+                className={language === "ko" ? "" : "text-muted-foreground"}
+                data-testid="button-header-language-ko"
+              >
+                한국어
+              </Button>
+              <Button
+                onClick={() => setLanguage("en")}
+                variant={language === "en" ? "default" : "ghost"}
+                size="sm"
+                className={language === "en" ? "" : "text-muted-foreground"}
+                data-testid="button-header-language-en"
+              >
+                English
+              </Button>
+            </div>
             <Button
               variant="ghost"
               size="icon"
@@ -117,6 +137,26 @@ export default function Header() {
                     <Download className="w-4 h-4 mr-2" />
                     {t("header.resume")}
                   </Button>
+                  <div className="flex gap-2 mt-4">
+                    <Button
+                      onClick={() => setLanguage("ko")}
+                      variant={language === "ko" ? "default" : "ghost"}
+                      size="sm"
+                      className={language === "ko" ? "" : "text-muted-foreground"}
+                      data-testid="button-mobile-language-ko"
+                    >
+                      한국어
+                    </Button>
+                    <Button
+                      onClick={() => setLanguage("en")}
+                      variant={language === "en" ? "default" : "ghost"}
+                      size="sm"
+                      className={language === "en" ? "" : "text-muted-foreground"}
+                      data-testid="button-mobile-language-en"
+                    >
+                      English
+                    </Button>
+                  </div>
                 </div>
               </SheetContent>
             </Sheet>

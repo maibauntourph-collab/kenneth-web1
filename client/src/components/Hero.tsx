@@ -17,26 +17,6 @@ export default function Hero() {
 
   return (
     <section className="pt-20 pb-16 maritime-gradient hero-pattern relative overflow-hidden">
-      <div className="absolute top-6 right-6 flex gap-2">
-        <Button
-          onClick={() => setLanguage("ko")}
-          variant={language === "ko" ? "default" : "outline"}
-          className={language === "ko" ? "bg-white text-primary" : "border-white/30 text-white"}
-          size="sm"
-          data-testid="button-language-ko"
-        >
-          한국어
-        </Button>
-        <Button
-          onClick={() => setLanguage("en")}
-          variant={language === "en" ? "default" : "outline"}
-          className={language === "en" ? "bg-white text-primary" : "border-white/30 text-white"}
-          size="sm"
-          data-testid="button-language-en"
-        >
-          English
-        </Button>
-      </div>
       <div className="container mx-auto px-6 py-16">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
