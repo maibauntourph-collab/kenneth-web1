@@ -60,7 +60,7 @@ export default function Home() {
                     <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
                       <Briefcase className="w-6 h-6 text-primary" />
                     </div>
-                    <h4 className="text-xl font-semibold" data-testid="about-background-title">{language === "ko" ? "Professional Background" : "Professional Background"}</h4>
+                    <h4 className="text-xl font-semibold" data-testid="about-background-title">{t("home.background_title")}</h4>
                   </div>
                   <ul className="space-y-3 text-muted-foreground">
                     <li className="flex items-start space-x-3" data-testid="about-background-item-1">
@@ -89,7 +89,7 @@ export default function Home() {
                     <div className="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center">
                       <Award className="w-6 h-6 text-secondary" />
                     </div>
-                    <h4 className="text-xl font-semibold" data-testid="about-achievements-title">{language === "ko" ? "Key Achievements" : "Key Achievements"}</h4>
+                    <h4 className="text-xl font-semibold" data-testid="about-achievements-title">{t("home.achievements_title")}</h4>
                   </div>
                   <ul className="space-y-3 text-muted-foreground">
                     <li className="flex items-start space-x-3" data-testid="about-achievement-item-1">
@@ -130,7 +130,7 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="text-center space-y-4 mb-16">
             <h3 className="text-4xl font-bold text-foreground" data-testid="services-title">{t("home.services_title")}</h3>
-            <p className="text-xl text-muted-foreground">{language === "ko" ? "Business Services" : "Business Services"}</p>
+            <p className="text-xl text-muted-foreground">{t("home.services_subtitle")}</p>
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -164,7 +164,7 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="text-center space-y-4 mb-16">
             <h3 className="text-4xl font-bold text-foreground" data-testid="portfolio-title">{t("home.portfolio_title")}</h3>
-            <p className="text-xl text-muted-foreground">{language === "ko" ? "Portfolio & Achievements" : "Portfolio & Achievements"}</p>
+            <p className="text-xl text-muted-foreground">{t("home.portfolio_subtitle")}</p>
           </div>
           
           <div className="grid lg:grid-cols-2 gap-8">
@@ -217,7 +217,7 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="text-center space-y-4 mb-16">
             <h3 className="text-4xl font-bold text-foreground" data-testid="partners-title">{t("home.partners_title")}</h3>
-            <p className="text-xl text-muted-foreground">{language === "ko" ? "Trusted Partners" : "Trusted Partners"}</p>
+            <p className="text-xl text-muted-foreground">{t("home.partners_subtitle")}</p>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center">
